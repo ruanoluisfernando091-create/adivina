@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Niña Bonita</title>
+    <style>
+        :root {
+            --morado-oscuro: #6a1b9a;
+            --morado-medio: #9c27b0;
+            --morado-claro: #e1bee7;
+            --blanco: #ffffff;
+            --gris-claro: #f3f3f3;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--morado-claro), var(--blanco));
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--morado-oscuro);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(106, 27, 154, 0.2);
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        .screen { display: none; animation: fadeIn 0.8s; }
+        .active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { color: var(--morado-oscuro); font-size: 1.8rem; }
+        p { line-height: 1.6; font-size: 1.1rem; color: #444; }
+
+        .countdown-box {
+            background: var(--morado-oscuro);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 1.5rem;
+            margin: 20px 0;
+            display: inline-block;
+            min-width: 150px;
+        }
+
+        .btn {
+            background: var(--morado-medio);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: var(--morado-oscuro);
+            transform: scale(1.05);
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            margin-top: 15px;
+            border: 2px solid var(--morado-claro);
+            border-radius: 10px;
+            outline: none;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--morado-medio);
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-weight: bold;
+            height: 20px;
+        }
+
+        .error { color: #d32f2f; }
+        .success { color: #388e3c; }
+
+        .riddle-text {
+            background: var(--gris-claro);
+            padding: 20px;
+            border-radius: 15px;
+            font-style: italic;
+            border-left: 5px solid var(--morado-medio);
+            margin-bottom: 15px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="screen1" class="screen active">
+            <h1>Hola, mi amor</h1>
+            <p>Desde ya empieza la cuenta regresiva de la fecha donde nació la niña más bonita del mundo.</p>
+            <div class="countdown-box">Días: 19</div>
+            <br>
+            <button class="btn" onclick="nextScreen(2)">Siguiente</button>
+        </div>
+
+        <div id="screen2" class="screen">
+            <p>Mi florecita hermosa, hace 16 años, 11 meses y 12 días, estaba a punto de nacer la niña más linda que mis ojos han visto.</p>
+            <p>Le doy gracias a Dios por permitirme conocerte; has llenado mi vida de emociones y hemos compartido momentos que jamás podré olvidar.</p>
+            <p>Recuerda siempre lo valiosa, increíble y maravillosa que eres.</p>
+            <p><strong>Desde ya, empieza la cuenta regresiva para celebrar el día en que nació la princesa más bella.</strong></p>
+            <button class="btn" onclick="nextScreen(3)">Empezar Juego</button>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <h2 id="riddle-title">Adivinanza 1</h2>
+            <div class="riddle-text" id="riddle-content"></div>
+            <input type="text" id="answer-input" placeholder="Tu respuesta aquí...">
+            <div id="feedback" class="feedback"></div>
+            <button class="btn" onclick="checkAnswer()">Responder</button>
+        </div>
+
+        <div id="final-screen" class="screen">
+            <h1>¡Felicidades, ganaste!</h1>
+            <p>Has demostrado conocer la esencia de lo que nos une.</p>
+            <div class="countdown-box" style="background: #388e3c;">Código: 1</div>
+            <p><strong>Recuerda tomar nota de tu codigo: 1 es la llave que te llevara mas alla.</strong></p>
+        </div>
+    </div>
+
+    <script>
+        const riddles = [
+            {
+                q: "Me entregan sin manos y me guardas sin bolsillos, crezco en el silencio y me rompo con un solo grito. Soy un mapa que no tiene rutas, solo puntos de encuentro, y aunque me siembres hoy, mi raíz está en el pasado que compartimos.\n\nNo tengo voz, pero uso tu risa para hablar, y aunque soy gratis, nadie tiene suficiente oro para comprarme.",
+                a: "la confianza"
+            },
+            {
+                q: "No soy un reloj, pero mido cuánto has esperado. No soy un libro, pero guardo cada palabra que nos hemos susurrado. Me alimento de las ausencias y me fortalezco en los reencuentros. Si me descuidas, me vuelvo polvo; si me riegas, soy el puente hacia el futuro.",
+                a: "la paciencia"
+            },
+            {
+                q: "Transformo el llanto en aprendizaje y el error en un nuevo comienzo. No soy medicina, pero sano las heridas que no sangran. Me otorgas como un regalo, pero el mayor beneficio lo recibes tú al soltar la carga. Soy la llave que abre la puerta que el rencor cerró con llave.",
+                a: "el perdon"
+            },
+            {
+                q: "No soy el primer beso, sino el que se da cuando el cansancio pesa. Me alimento de los inviernos compartidos y de las batallas que nadie vio. Soy la raíz que se abraza a la tierra mientras las flores caen, y aunque el tiempo borre los nombres, yo escribo la verdad en las arrugas de la risa.",
+                a: "la constancia"
+            }
+        ];
+
+        let currentRiddle = 0;
+
+        function nextScreen(num) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            if(num === 3) {
+                document.getElementById('game-screen').classList.add('active');
+                showRiddle();
+            } else {
+                document.getElementById('screen' + num).classList.add('active');
+            }
+        }
+
+        function showRiddle() {
+            document.getElementById('riddle-title').innerText = "Adivinanza " + (currentRiddle + 1);
+            document.getElementById('riddle-content').innerText = riddles[currentRiddle].q;
+            document.getElementById('answer-input').value = "";
+            document.getElementById('feedback').innerText = "";
+        }
+
+        function checkAnswer() {
+            let userAns = document.getElementById('answer-input').value.toLowerCase().trim();
+            // Normalizar para quitar tildes
+            userAns = userAns.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            
+            let correctAns = riddles[currentRiddle].a.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+            if(userAns === correctAns) {
+                currentRiddle++;
+                if(currentRiddle < riddles.length) {
+                    showRiddle();
+                } else {
+                    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                    document.getElementById('final-screen').classList.add('active');
+                }
+            } else {
+                const fb = document.getElementById('feedback');
+                fb.innerText = "Inténtalo de nuevo, amor.";
+                fb.className = "feedback error";
+            }
+        }
+    </script>
+</body>
+</html>
